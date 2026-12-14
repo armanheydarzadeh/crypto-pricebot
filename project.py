@@ -3,7 +3,16 @@ import requests
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 import matplotlib.pyplot as plt
 from datetime import datetime
-from config import BOT_TOKEN , COINGECKO_API_KEY
+import os
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+COINGECKO_API_KEY = os.getenv("COINGECKO_API_KEY")
+if not BOT_TOKEN:
+    raise ValueError("BOT_TOKEN is missing")
+
+if not COINGECKO_API_KEY:
+    raise ValueError("COINGECKO_API_KEY is missing")
+
+
 
 url = "https://api.coingecko.com/api/v3/simple/price"
 
